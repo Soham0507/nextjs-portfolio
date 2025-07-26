@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Ovo&display=swap');
+
+@import "tailwindcss";
+@tailwind utilities;
+@import 'swiper/css';
+@import 'swiper/css/effect-coverflow';
+@import 'swiper/css/pagination';
+@import 'swiper/css/navigation';
+
+*{
+  font-family:Outfit ;
+}
+
+  @keyframes waving-hand {
+          0% { transform: rotate(0deg); }
+          10% { transform: rotate(14deg); }
+          20% { transform: rotate(-8deg); }
+          30% { transform: rotate(14deg); }
+          40% { transform: rotate(-4deg); }
+          50% { transform: rotate(10deg); }
+          60% { transform: rotate(0deg); }
+          100% { transform: rotate(0deg); }
+        }
+
+@keyframes rotate-colors {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+          }
+          .animate-rotate-colors {
+            animation: rotate-colors 8s linear infinite;
+            filter: blur(1px);
+          }
+
+@keyframes gradient-shift {
+          0% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+          100% { background-position: 0% 50%; }
+        }
+        .animate-waving-hand {
+          animation: waving-hand 1.5s ease infinite;
+          transform-origin: 75% 75%;
+        }
+        .animate-gradient-shift {
+          background-size: 200% 200%;
+          animation: gradient-shift 3s ease infinite;
+        }
+
+
+    .ring i {
+      position: absolute;
+      inset: 0;
+      transition: 0.5s;
+    
+    }
+    .ring i:nth-child(1) {
+      border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+      animation: animate 6s linear infinite;
+      border: 3.4px solid #db2777;
+      filter: drop-shadow(0 0 20px #db2777);
+    }
+    .ring i:nth-child(2) {
+      border-radius: 41% 44% 56% 59%/38% 62% 63% 37%;
+      animation: animate 4s linear infinite;
+      border: 3.4px solid #9333ea;
+      filter: drop-shadow(0 0 20px #9333ea);
+    }
+    .ring i:nth-child(3) {
+      border-radius: 41% 44% 56% 59%/38% 62% 63% 37%;
+      animation: animate2 10s linear infinite;
+      border: 4px solid #f59e0b;
+      filter: drop-shadow(0 0 20px #f59e0b);
+    }
+    .ring:hover i {
+      border: 6px solid var(--clr);
+      filter: drop-shadow(0 0 20px var(--clr));
+    }
+    @keyframes animate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes animate2 {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+
+/* .glassy-animated-border:hover {
+  transform: translateY(-5px);
+  background: linear-gradient(270deg, #ff007f, #cc0066, #ff3399, #ff007f);
+  background-size: 400% 400%;
+  animation: border-move 1.5s linear infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 0 10px #ff007f);
+
+} */
