@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { assets } from '../assets/assets';
 import { Download, ChevronRight, Code2 } from 'lucide-react';
 
@@ -15,20 +15,24 @@ const Header = () => {
     'Data Analyst',
   ];
 
+  const { scrollY } = useScroll();
+  const parallaxY = useTransform(scrollY, [0, 800], [0, 150]);
+
   useEffect(() => {
     const handleTyping = () => {
       const currentPhrase = phrases[loopNum % phrases.length];
       
       if (isDeleting) {
         setText(currentPhrase.substring(0, text.length - 1));
-        setTypingSpeed(50);
+        setTypingSpeed(30); // Fast delete
       } else {
         setText(currentPhrase.substring(0, text.length + 1));
-        setTypingSpeed(150 - Math.random() * 50);
+        // Irregular typing speed for authenticity
+        setTypingSpeed(100 + Math.random() * 80);
       }
 
       if (!isDeleting && text === currentPhrase) {
-        setTimeout(() => setIsDeleting(true), 1500);
+        setTimeout(() => setIsDeleting(true), 2000);
       } else if (isDeleting && text === '') {
         setIsDeleting(false);
         setLoopNum(loopNum + 1);
@@ -39,14 +43,37 @@ const Header = () => {
     return () => clearTimeout(timer);
   }, [text, isDeleting, loopNum]);
 
+  const containerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.3
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { type: 'spring', stiffness: 100, damping: 15 }
+    }
+  };
+
   return (
     <section id="top" className="w-full min-h-[80vh] flex flex-col lg:flex-row items-center justify-between gap-12 pt-20">
       
       {/* Content */}
-      <div className="flex-1 space-y-8 z-10 w-full">
+      <motion.div 
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+        className="flex-1 space-y-8 z-10 w-full"
+      >
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          variants={itemVariants}
           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-sm"
         >
           <Code2 size={16} />
@@ -54,9 +81,7 @@ const Header = () => {
         </motion.div>
 
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
+          variants={itemVariants}
           className="space-y-4"
         >
           <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-foreground">
@@ -68,16 +93,14 @@ const Header = () => {
             <span className="text-foreground mr-2">role</span> 
             <span className="text-primary mr-2">=</span> 
             <span className="text-accent">"{text}</span>
-            <span className="w-[3px] h-[1em] bg-foreground animate-pulse ml-1"></span>
+            <span className="w-[10px] h-[1.2em] bg-primary/80 animate-[ping_1s_steps(2,start)_infinite] ml-1"></span>
             <span className="text-accent">"</span>
             <span className="text-foreground">;</span>
           </div>
         </motion.div>
 
         <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
+          variants={itemVariants}
           className="text-lg text-muted-foreground max-w-2xl leading-relaxed"
         >
           Crafting exceptional digital experiences through innovative web solutions 
@@ -86,9 +109,7 @@ const Header = () => {
         </motion.p>
 
         <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
+          variants={itemVariants}
           className="flex flex-wrap gap-4 pt-4"
         >
           <a href="#contact" className="group flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-md font-medium transition-all">
@@ -100,16 +121,17 @@ const Header = () => {
             fetch(Resume)
           </a>
         </motion.div>
-      </div>
+      </motion.div>
 
       {/* Image / Graphic */}
       <motion.div 
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.4, duration: 0.5 }}
+        initial={{ opacity: 0, scale: 0.95, filter: 'blur(10px)' }}
+        animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+        transition={{ delay: 0.8, type: 'spring', stiffness: 80, damping: 20 }}
+        style={{ y: parallaxY }}
         className="w-full max-w-md lg:w-1/2 relative"
       >
-        <div className="aspect-square rounded-2xl bg-card border border-border p-4 relative overflow-hidden group">
+        <div className="aspect-square rounded-2xl bg-card border border-border p-4 relative overflow-hidden group shadow-2xl shadow-primary/10">
           {/* Terminal header */}
           <div className="flex items-center gap-2 mb-4 border-b border-border/50 pb-4">
             <div className="w-3 h-3 rounded-full bg-destructive/80"></div>
@@ -121,10 +143,10 @@ const Header = () => {
           <img 
             src={assets.self_1}  
             alt="Soham Mhatre"
-            className="w-full h-[calc(100%-3rem)] object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-500"
+            className="w-full h-[calc(100%-3rem)] object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-700"
           />
           
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60 pointer-events-none"></div>
         </div>
         
         {/* Decorative elements */}

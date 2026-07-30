@@ -37,35 +37,79 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navContainerVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2
+      }
+    }
+  };
+
+  const navItemVariants = {
+    hidden: { y: -20, opacity: 0 },
+    visible: { 
+      y: 0, 
+      opacity: 1, 
+      transition: { type: 'spring', stiffness: 120, damping: 14 } 
+    }
+  };
+
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-md border-b border-border/50 py-3' : 'bg-transparent py-5'}`}>
       <div className="max-w-[1400px] mx-auto px-4 md:px-12 lg:px-24 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2 text-primary font-mono font-bold text-xl hover:text-primary/80 transition-colors">
+        <motion.a 
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ type: 'spring', stiffness: 100, damping: 15 }}
+          href="#top" 
+          className="flex items-center gap-2 text-primary font-mono font-bold text-xl hover:text-primary/80 transition-colors"
+        >
           <Terminal size={24} />
           <span>soham.sh</span>
-        </a>
+        </motion.a>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <motion.nav 
+          variants={navContainerVariants}
+          initial="hidden"
+          animate="visible"
+          className="hidden lg:flex items-center gap-1 relative"
+        >
           {navItems.map((item) => (
-            <a
+            <motion.a
+              variants={navItemVariants}
               key={item.id}
               href={`#${item.id}`}
-              className={`font-mono text-sm px-4 py-2 rounded-md transition-all ${
+              className={`relative font-mono text-sm px-4 py-2 rounded-md transition-colors z-10 ${
                 activeSection === item.id 
-                  ? 'bg-primary/10 text-primary border border-primary/20' 
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                  ? 'text-primary' 
+                  : 'text-muted-foreground hover:text-foreground'
               }`}
             >
+              {activeSection === item.id && (
+                <motion.div
+                  layoutId="navbar-indicator"
+                  className="absolute inset-0 bg-primary/10 border border-primary/20 rounded-md -z-10"
+                  transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+                />
+              )}
               {item.label}
-            </a>
+            </motion.a>
           ))}
-        </nav>
+        </motion.nav>
 
         {/* Mobile Menu Toggle */}
-        <button className="lg:hidden text-foreground p-2" onClick={() => setIsOpen(true)}>
+        <motion.button 
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.5 }}
+          className="lg:hidden text-foreground p-2" 
+          onClick={() => setIsOpen(true)}
+        >
           <Menu size={24} />
-        </button>
+        </motion.button>
 
         {/* Mobile Nav */}
         <AnimatePresence>
@@ -82,18 +126,25 @@ const Navbar = () => {
                   <X size={24} />
                 </button>
               </div>
-              <nav className="flex flex-col gap-2">
+              <nav className="flex flex-col gap-2 relative">
                 {navItems.map((item) => (
                   <a
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={() => setIsOpen(false)}
-                    className={`font-mono text-sm p-4 rounded-lg transition-all ${
+                    className={`relative font-mono text-sm p-4 rounded-lg transition-all z-10 ${
                       activeSection === item.id 
-                        ? 'bg-primary/10 text-primary border border-primary/20' 
+                        ? 'text-primary' 
                         : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                     }`}
                   >
+                    {activeSection === item.id && (
+                      <motion.div
+                        layoutId="mobile-navbar-indicator"
+                        className="absolute inset-0 bg-primary/10 border border-primary/20 rounded-lg -z-10"
+                        transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+                      />
+                    )}
                     {item.label}
                   </a>
                 ))}

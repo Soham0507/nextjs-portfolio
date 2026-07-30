@@ -7,20 +7,40 @@ import { workData } from '../assets/assets';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 
+const sectionLabelVariants = {
+  hidden: { opacity: 0, clipPath: "inset(0 100% 0 0)" },
+  visible: { opacity: 1, clipPath: "inset(0 0 0 0)", transition: { duration: 0.8, ease: "easeOut" } }
+};
+
+const sectionHeadingVariants = {
+  hidden: { y: "100%" },
+  visible: { y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } }
+};
+
 export default function Work() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   return (
     <section id="work" className="w-full scroll-mt-24 relative">
-      <div className="flex flex-col gap-4 mb-12">
-        <span className="font-mono text-secondary">04. // PORTFOLIO</span>
-        <h2 className="text-3xl md:text-5xl font-bold text-foreground">Recent Builds</h2>
-      </div>
+      <motion.div 
+        initial="hidden" 
+        whileInView="visible" 
+        viewport={{ once: true, margin: "-80px" }}
+        className="flex flex-col gap-4 mb-12"
+      >
+        <motion.span variants={sectionLabelVariants} className="font-mono text-secondary inline-block">04. // PORTFOLIO</motion.span>
+        <div className="overflow-hidden pb-2">
+          <motion.h2 variants={sectionHeadingVariants} className="text-3xl md:text-5xl font-bold text-foreground">
+            Recent Builds
+          </motion.h2>
+        </div>
+      </motion.div>
 
       <motion.div 
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
+        initial={{ opacity: 0, y: 50, scale: 0.95 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ type: "spring", stiffness: 70, damping: 20, delay: 0.2 }}
         className="relative w-full"
       >
         <Swiper
@@ -50,7 +70,7 @@ export default function Work() {
         >
           {workData.map((project, index) => (
             <SwiperSlide key={index} className="max-w-[320px] sm:max-w-[400px]">
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-card border border-border group cursor-pointer">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-card border border-border group cursor-pointer shadow-xl">
                 <img 
                   src={typeof project.bgImage === 'string' ? project.bgImage : project.bgImage.src}
                   alt={project.title}
