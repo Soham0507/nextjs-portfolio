@@ -1,5 +1,8 @@
-import { assets } from '../assets/assets'
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import { assets } from '../assets/assets';
+import { Download, ChevronRight, Code2 } from 'lucide-react';
+
 const Header = () => {
   const [text, setText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -18,14 +21,14 @@ const Header = () => {
       
       if (isDeleting) {
         setText(currentPhrase.substring(0, text.length - 1));
-        setTypingSpeed(50); // Very fast backspacing
+        setTypingSpeed(50);
       } else {
         setText(currentPhrase.substring(0, text.length + 1));
-        setTypingSpeed(150 + Math.random() * 100); // Variable typing speed
+        setTypingSpeed(150 - Math.random() * 50);
       }
 
       if (!isDeleting && text === currentPhrase) {
-        setTimeout(() => setIsDeleting(true), 1000); // Shorter pause
+        setTimeout(() => setIsDeleting(true), 1500);
       } else if (isDeleting && text === '') {
         setIsDeleting(false);
         setLoopNum(loopNum + 1);
@@ -37,90 +40,100 @@ const Header = () => {
   }, [text, isDeleting, loopNum]);
 
   return (
-    <div className='w-full max-w-6xl mx-auto px-6 py-12 md:py-24 flex flex-col md:flex-row items-center gap-8 md:gap-12'>
+    <section id="top" className="w-full min-h-[80vh] flex flex-col lg:flex-row items-center justify-between gap-12 pt-20">
       
+      {/* Content */}
+      <div className="flex-1 space-y-8 z-10 w-full">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-sm"
+        >
+          <Code2 size={16} />
+          <span>Status: Available for hire</span>
+        </motion.div>
 
-      {/* Content - Right Side */}
-      <div className='flex-1 text-left space-y-6'>
-        <h3 className='flex items-center gap-3 text-2xl md:text-3xl font-medium'>
-          <span className='text-gray-700'>Hey there!</span>
-          <img 
-            src={assets.hand_icon}  
-            alt='wave' 
-            className='w-8 h-8 animate-waving-hand'
-          />
-        </h3>
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="space-y-4"
+        >
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-foreground">
+            I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Soham Mhatre</span>
+          </h1>
+          
+          <div className="h-12 md:h-16 flex items-center font-mono text-2xl md:text-3xl text-muted-foreground">
+            <span className="text-secondary mr-2">const</span> 
+            <span className="text-foreground mr-2">role</span> 
+            <span className="text-primary mr-2">=</span> 
+            <span className="text-accent">"{text}</span>
+            <span className="w-[3px] h-[1em] bg-foreground animate-pulse ml-1"></span>
+            <span className="text-accent">"</span>
+            <span className="text-foreground">;</span>
+          </div>
+        </motion.div>
 
-        <h1 className='text-4xl md:text-5xl lg:text-6xl font-bold leading-tight'>
-          I'm <span className='text-transparent bg-clip-text bg-gradient-to-r from-purple-600 via-pink-600 to-yellow-400 animate-gradient-shift'>Soham Mhatre</span>
-        </h1>
-
-        <div className='h-16 md:h-20 flex items-center'>
-          <h2 className='text-2xl md:text-3xl lg:text-4xl font-medium'>
-            <span className='text-gray-600'>A </span>
-            <span className='text-transparent bg-clip-text bg-gradient-to-r from-pink-600 via-purple-600 to-yellow-400 animate-gradient-shift'>
-              {text}
-            </span>
-            <span className="ml-1.5 h-8 w-1 bg-gradient-to-b from-blue-500 to-purple-500 animate-pulse"></span>
-          </h2>
-        </div>
-
-        <p className='text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl'>
+        <motion.p 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="text-lg text-muted-foreground max-w-2xl leading-relaxed"
+        >
           Crafting exceptional digital experiences through innovative web solutions 
           and cutting-edge AI applications. I bridge the gap between design and 
           technology to build performant, accessible products.
-        </p>
+        </motion.p>
 
-        <div className='flex flex-wrap gap-4 pt-4'>
-          <a href="#contact" className='px-8 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 text-white flex items-center gap-2 hover:shadow-lg transition-all duration-300 hover:scale-[1.02] font-medium'>
-            Get In Touch
-            <img src={assets.right_arrow_white} alt='' className='w-4 transition-transform group-hover:translate-x-1' />
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="flex flex-wrap gap-4 pt-4"
+        >
+          <a href="#contact" className="group flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-md font-medium transition-all">
+            Initialize Contact
+            <ChevronRight size={18} className="transition-transform group-hover:translate-x-1" />
           </a>
-          <a href="/soham-satej-mhatre-resume.pdf" download className='px-8 py-3 rounded-xl text-black border-2 border-gray-300 flex items-center gap-2 hover:bg-gray-50 transition-all duration-300 hover:scale-[1.02] font-medium'>
-            Download Resume
-            <img src={assets.download_icon} alt='' className='w-4' />
+          <a href="/soham-satej-mhatre-resume.pdf" download className="group flex items-center gap-2 bg-card hover:bg-muted border border-border px-6 py-3 rounded-md font-medium transition-all text-foreground">
+            <Download size={18} />
+            fetch(Resume)
           </a>
-        </div>
+        </motion.div>
       </div>
 
-  <div className="relative flex justify-center items-center left-15 p-2 w-full max-w-xs md:max-w-sm mx-auto">
-  {/* Rotating Gradient Rings */}
-  <div className="ring absolute inset-0 flex justify-center items-center">
-    <i style={{"--clr": "#00ff0a"}}></i>
-    <i style={{"--clr": "#ff0057"}}></i>
-    <i style={{"--clr": "#fffd44"}}></i>
-  </div>
+      {/* Image / Graphic */}
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.4, duration: 0.5 }}
+        className="w-full max-w-md lg:w-1/2 relative"
+      >
+        <div className="aspect-square rounded-2xl bg-card border border-border p-4 relative overflow-hidden group">
+          {/* Terminal header */}
+          <div className="flex items-center gap-2 mb-4 border-b border-border/50 pb-4">
+            <div className="w-3 h-3 rounded-full bg-destructive/80"></div>
+            <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
+            <div className="w-3 h-3 rounded-full bg-secondary/80"></div>
+            <span className="ml-2 font-mono text-xs text-muted-foreground">profile.exe</span>
+          </div>
+          
+          <img 
+            src={assets.self_1}  
+            alt="Soham Mhatre"
+            className="w-full h-[calc(100%-3rem)] object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-500"
+          />
+          
+          <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60"></div>
+        </div>
+        
+        {/* Decorative elements */}
+        <div className="absolute -z-10 top-1/2 right-1/4 w-64 h-64 bg-primary/20 rounded-full blur-[80px]"></div>
+        <div className="absolute -z-10 bottom-0 left-1/4 w-48 h-48 bg-secondary/20 rounded-full blur-[60px]"></div>
+      </motion.div>
 
-  {/* Profile Image Container */}
-  <div className='relative group w-full h-full '>
-    {/* Animated Gradient Border */}
-     <div 
-      className='absolute hover:blur-3xl inset-0 rounded-3xl overflow-hidden'
-      style={{
-        background: '#d946ef',
-        animation: 'gradientFlow 1s ease infinite',
-        backgroundSize: '300% 300%',
-        filter: 'blur(150px)',
-        opacity: 0.9,
-        transition: 'filter 0.5s ease'
-      }}
-    ></div> 
-    
-
-    {/* Profile Image */}
-    <img 
-      src={assets.self_1}  
-      alt="Profile"
-      width={200}
-      height={200}
-      className='relative z-10 rounded-se-4xl rounded-l-4xl w-full h-auto object-cover border-4 border-white/90 shadow-xl transform group-hover:scale-105 transition-transform duration-500'/>
-  </div>
-
-  </div>
-    </div>
+    </section>
   );
 };
-
-
 
 export default Header;

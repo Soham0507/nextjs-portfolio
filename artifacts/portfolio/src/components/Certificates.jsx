@@ -1,34 +1,44 @@
-import React from 'react'
-import { certifi } from '../assets/assets'
+import React from 'react';
+import { motion } from 'framer-motion';
+import { certifi } from '../assets/assets';
+import { Award, ExternalLink } from 'lucide-react';
 
 const Certificates = () => {
   return (
-    <div id="certificate" className='w-full text-black px-[12%] py-30 scroll-mt-20 bg-gradient-to-tr from-blue-50 via-purple-50 to-pink-50'>
-      <h4 className='text-center mb-2 text-lg font-Ovo'>
-        My Certificates
-      </h4>
-      <h2 className='text-center text-5xl font-Ovo'>
-        Course Completion Certificates
-      </h2>
-      <p className='max-w-4xl mx-auto text-center font-Ovo mt-5 mb-12'>
-        I offer a range of services to help you build your online presence and achieve your business goals. 
-        From web development to machine learning model deployment, I have the skills and expertise to deliver high-quality solutions tailored to your needs.
-      </p>
+    <section id="certificate" className="w-full scroll-mt-24">
+      <div className="flex flex-col gap-4 mb-12">
+        <span className="font-mono text-secondary">05. // CREDENTIALS</span>
+        <h2 className="text-3xl md:text-5xl font-bold text-foreground">Certifications</h2>
+      </div>
 
-      <div className='grid my-10 gap-6' style={{gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))'}}>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {certifi.map(({ title, path, icon: Icon }, index) => (
-          <div key={index} className='bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-800 cursor-pointer hover:-translate-y-2 hover:bg-lightHover flex flex-col items-center'>
+          <motion.a
+            href={path}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.05 }}
+            key={index}
+            className="group flex flex-col items-center text-center p-6 rounded-xl bg-card border border-border hover:border-primary/50 hover:bg-muted transition-all relative overflow-hidden"
+          >
+            <div className="absolute top-3 right-3 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity">
+              <ExternalLink size={16} />
+            </div>
             
-            {Icon && <Icon className='text-4xl text-blue-600 mb-2' />}
-            <h3 className='text-lg my-4 text-gray-700 text-center'>{title}</h3>
-            <a href={path} target="_blank" rel="noopener noreferrer" className='text-blue-600 hover:underline'>
-              View Certificate
-            </a>
-          </div>
+            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+              {Icon ? <Icon size={24} /> : <Award size={24} />}
+            </div>
+            
+            <h3 className="font-mono text-sm text-foreground mb-1">{title}</h3>
+            <span className="text-xs text-muted-foreground">Verified Record</span>
+          </motion.a>
         ))}
       </div>
-    </div>
-  )
-}
+    </section>
+  );
+};
 
-export default Certificates
+export default Certificates;

@@ -3,9 +3,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, Router as WouterRouter } from 'wouter';
-import { motion } from 'framer-motion';
 
-// @ts-ignore - migrated Next.js components, not fully typed
+// @ts-ignore
 import About from './components/About';
 // @ts-ignore
 import Header from './components/Header';
@@ -28,87 +27,29 @@ import Blog from './components/blog';
 
 const queryClient = new QueryClient();
 
-const fadeUpVariant = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.9 } },
-};
-
 function Home() {
   return (
-    <>
+    <div className="dark bg-background text-foreground min-h-[100dvh] font-sans selection:bg-primary/30 selection:text-primary-foreground relative">
       <Navbar />
-      <div className="pt-28">
-        <motion.div initial="hidden" animate="visible" variants={fadeUpVariant}>
-          <Header />
-        </motion.div>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ amount: 0.3 }}
-          variants={fadeUpVariant}
-        >
-          <About />
-        </motion.div>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ amount: 0.3 }}
-          variants={fadeUpVariant}
-        >
-          <Internship />
-        </motion.div>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ amount: 0.3 }}
-          variants={fadeUpVariant}
-        >
-          <Services />
-        </motion.div>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ amount: 0.3 }}
-          variants={fadeUpVariant}
-        >
-          <Work />
-        </motion.div>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ amount: 0.3 }}
-          variants={fadeUpVariant}
-        >
-          <Certificates />
-        </motion.div>
+      <main className="pt-24 lg:pt-32 relative flex flex-col gap-24 lg:gap-40 px-4 md:px-12 lg:px-24 w-full max-w-[1400px] mx-auto overflow-hidden">
+        {/* Subtle grid background */}
+        <div className="fixed inset-0 z-[-1] bg-[linear-gradient(to_right,hsl(var(--muted))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--muted))_1px,transparent_1px)] bg-[size:32px_32px] opacity-20"></div>
+        
+        {/* Radial gradients for depth */}
+        <div className="fixed top-0 right-0 w-[600px] h-[600px] bg-primary/10 blur-[150px] rounded-full pointer-events-none z-[-1]"></div>
+        <div className="fixed bottom-0 left-0 w-[600px] h-[600px] bg-secondary/10 blur-[150px] rounded-full pointer-events-none z-[-1]"></div>
 
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ amount: 0.3 }}
-          variants={fadeUpVariant}
-        >
-          <Blog />
-        </motion.div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ amount: 0.3 }}
-          variants={fadeUpVariant}
-        >
-          <Contact />
-        </motion.div>
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ amount: 0.3 }}
-          variants={fadeUpVariant}
-        >
-          <Footer />
-        </motion.div>
-      </div>
-    </>
+        <Header />
+        <About />
+        <Internship />
+        <Services />
+        <Work />
+        <Certificates />
+        <Blog />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
   );
 }
 

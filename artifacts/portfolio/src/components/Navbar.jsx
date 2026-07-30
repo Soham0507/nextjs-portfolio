@@ -1,148 +1,109 @@
-import { assets } from '../assets/assets'
-import React,{ useRef,useEffect,useState } from 'react'
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Terminal } from 'lucide-react';
 
 const Navbar = () => {
-    
-    const[isScroll, setIsScroll] = useState(false);
-    const[activeSection, setActiveSection] = useState('top');
-    const sideMenuRef = useRef();
-    const openMenu = () => {
-        sideMenuRef.current.style.transform ='translateX(-16rem)'
-    }
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('top');
 
-    const closeMenu = () => {
-        sideMenuRef.current.style.transform ='translateX(16rem)'
-    }
+  const navItems = [
+    { id: 'top', label: '~/home' },
+    { id: 'about', label: '~/about' },
+    { id: 'internship', label: '~/experience' },
+    { id: 'services', label: '~/services' },
+    { id: 'work', label: '~/work' },
+    { id: 'certificate', label: '~/certs' },
+    { id: 'blog', label: '~/blog' },
+    { id: 'contact', label: '~/contact' },
+  ];
 
-    useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 50) {
-                setIsScroll(true);
-            } else {
-                setIsScroll(false);
-            }
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
 
-            // Sections to track
-            const sections = ['top', 'about', 'internship', 'services', 'work', 'certificate','blog', 'contact'];
-            let currentSection = 'top';
+      let current = 'top';
+      for (let item of navItems) {
+        const el = document.getElementById(item.id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 120) current = item.id;
+        }
+      }
+      setActiveSection(current);
+    };
 
-            for (let section of sections) {
-                const element = document.getElementById(section);
-                if (element) {
-                    const rect = element.getBoundingClientRect();
-                    if (rect.top <= 80) {
-                        currentSection = section;
-                    }
-                }
-            }
-            setActiveSection(currentSection);
-        };
-
-        window.addEventListener('scroll', handleScroll);
-        // Call handler once to set initial state
-        handleScroll();
-
-        return () => {
-            window.removeEventListener('scroll', handleScroll);
-        };
-    }, []);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <>
-    <div className='fixed top-0 right-0 w-11/12 -z-10 translate-y-[-80%]'>
-        <img src={assets.header_bg_color} alt='' className='w-full' />
-    </div>
-    <nav className={`w-full fixed px-5 lg:px-8 xl:px-[8%] py-4 flex items-center justify-between z-50 ${isScroll ? "bg-white bg-opacity-50 backdrop-blur-lg shadow-sm": ""} `}>
-       <a href="#top" >
-          <img src={assets.sm_3} alt='logo' className='w-20 cursor-pointer mr-14 ' />
-</a>
-       
-        <ul className={` hidden text-white text-lg md:flex items-center gap-6 lg:gap-6 rounded-full px-12 py-3 cursor-pointer bg-gradient-to-r from-cyan-400  to-fuchsia-400 shadow-lg transition duration-300 ease-in-out 
-            ${isScroll ? "" : "bg-white shadow-sm bg-opacity-50 text-black"} `}>
-            <li>
-              <a className={`relative font-Ovo hover:text-fuchsia-500 ${activeSection === 'top' ? 'text-fuchsia-500' : ''}`} href="#top">
-                Home
-                <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${activeSection === 'top' ? 'w-full bg-fuchsia-500' : 'w-0 bg-transparent'} group-hover:w-full group-hover:bg-fuchsia-500`}></span>
-              </a>
-            </li>
-            <li>
-              <a className={`relative font-Ovo hover:text-violet-500 ${activeSection === 'about' ? 'text-violet-500' : ''}`} href="#about">
-                About me
-                <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${activeSection === 'about' ? 'w-full bg-violet-500' : 'w-0 bg-transparent'} group-hover:w-full group-hover:bg-violet-500`}></span>
-              </a>
-            </li>
-            <li>
-              <a className={`relative font-Ovo hover:text-pink-500 ${activeSection === 'internship' ? 'text-pink-500' : ''}`} href="#internship">
-                Internship
-                <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${activeSection === 'internship' ? 'w-full bg-pink-500' : 'w-0 bg-transparent'} group-hover:w-full group-hover:bg-pink-500`}></span>
-              </a>
-            </li>
-            <li>
-              <a className={`relative font-Ovo hover:text-orange-700 ${activeSection === 'services' ? 'text-orange-700' : ''}`} href="#services">
-                Services
-                <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${activeSection === 'services' ? 'w-full bg-orange-700' : 'w-0 bg-transparent'} group-hover:w-full group-hover:bg-orange-700`}></span>
-              </a>
-            </li>
-            <li>
-              <a className={`relative font-Ovo hover:text-teal-300 ${activeSection === 'work' ? 'text-teal-300' : ''}`} href="#work">
-                My Work
-                <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${activeSection === 'work' ? 'w-full bg-teal-300' : 'w-0 bg-transparent'} group-hover:w-full group-hover:bg-teal-300`}></span>
-              </a>
-            </li>   
-            <li>
-              <a className={`relative font-Ovo hover:text-rose-500 ${activeSection === 'certificate' ? 'text-rose-500' : ''}`} href="#certificate">
-                Certificates
-                <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${activeSection === 'certificate' ? 'w-full bg-rose-500' : 'w-0 bg-transparent'} group-hover:w-full group-hover:bg-rose-500`}></span>
-              </a>
-            </li>
-            <li>
-              <a className={`relative font-Ovo hover:text-amber-200 ${activeSection === 'blog' ? 'text-amber-200' : ''}`} href="#blog">
-                Blog 
-                <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${activeSection === 'blog' ? 'w-full bg-amber-200' : 'w-0 bg-transparent'} group-hover:w-full group-hover:bg-amber-200`}></span>
-              </a>
-            </li>
-            <li>
-              <a className={`relative font-Ovo hover:text-cyan-300 ${activeSection === 'contact' ? 'text-cyan-300' : ''}`} href="#contact">
-                Contact me
-                <span className={`absolute left-0 -bottom-1 h-0.5 transition-all duration-300 ${activeSection === 'contact' ? 'w-full bg-cyan-300' : 'w-0 bg-transparent'} group-hover:w-full group-hover:bg-cyan-300`}></span>
-              </a>
-            </li>
-        </ul>
-        <div className='flex items-center gap-4'>
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-md border-b border-border/50 py-3' : 'bg-transparent py-5'}`}>
+      <div className="max-w-[1400px] mx-auto px-4 md:px-12 lg:px-24 flex items-center justify-between">
+        <a href="#top" className="flex items-center gap-2 text-primary font-mono font-bold text-xl hover:text-primary/80 transition-colors">
+          <Terminal size={24} />
+          <span>soham.sh</span>
+        </a>
 
-            {/* <button  >
-                <Image src={assets.moon_icon}  alt='moon icon' className='w-6' />
-            </button> */}
+        {/* Desktop Nav */}
+        <nav className="hidden lg:flex items-center gap-1">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`font-mono text-sm px-4 py-2 rounded-md transition-all ${
+                activeSection === item.id 
+                  ? 'bg-primary/10 text-primary border border-primary/20' 
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
 
-            <a href="#contact" className='hidden text-black lg:flex items-center gap-3 px-10 py-2.5 border border-grey-500 rounded-full ml-4 font-Ovo ' >
-                Let's Talk 
-                <img src ={assets.arrow_icon } alt='img' className=' w-3' /> </a>
-            
-            <button className='block md:hidden ml-3' onClick={openMenu}>
-                <img src={assets.menu_black} alt='menu icon' className='w-6' />
-            </button>
-       
-        </div>
+        {/* Mobile Menu Toggle */}
+        <button className="lg:hidden text-foreground p-2" onClick={() => setIsOpen(true)}>
+          <Menu size={24} />
+        </button>
 
-        {/* Mobile Menu */}
-        <ul ref={sideMenuRef} className='flex md:hidden text-black flex-col gap-4 py-20 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500'>
-           
-           <div className='absolute top-6 right-6' onClick={closeMenu}>
-            <img src={assets.close_black} alt='logo' className='w-5 cursor-pointer' />
-           </div>
+        {/* Mobile Nav */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, x: '100%' }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: '100%' }}
+              transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
+              className="fixed inset-y-0 right-0 w-[280px] bg-card border-l border-border shadow-2xl flex flex-col z-50 p-6"
+            >
+              <div className="flex justify-end mb-8">
+                <button onClick={() => setIsOpen(false)} className="p-2 text-muted-foreground hover:text-foreground">
+                  <X size={24} />
+                </button>
+              </div>
+              <nav className="flex flex-col gap-2">
+                {navItems.map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => setIsOpen(false)}
+                    className={`font-mono text-sm p-4 rounded-lg transition-all ${
+                      activeSection === item.id 
+                        ? 'bg-primary/10 text-primary border border-primary/20' 
+                        : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </header>
+  );
+};
 
-            <li><a className='font-Ovo' onClick={closeMenu} href="#top">Home</a></li>
-            <li><a className='font-Ovo' onClick={closeMenu} href="#about">About me</a></li>
-            <li><a className='font-Ovo' onClick={closeMenu} href="#internship">Internship</a></li>
-            <li><a className='font-Ovo' onClick={closeMenu} href="#services">Services</a></li>
-            <li><a className='font-Ovo' onClick={closeMenu} href="#work">My Work</a></li>   
-            <li><a className='font-Ovo' onClick={closeMenu} href="#certificate">Certificates</a></li>
-            <li><a className='font-Ovo' onClick={closeMenu} href="#contact">Contact me</a></li>
-        </ul>
-
-    </nav>
-    </>
-  )
-}
-
-export default Navbar
+export default Navbar;

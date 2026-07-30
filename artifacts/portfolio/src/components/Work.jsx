@@ -1,43 +1,38 @@
 import React, { useState } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { EffectCoverflow, Pagination, Navigation } from 'swiper/modules';
-import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
-import { assets, workData } from '../assets/assets';
+import { EffectCoverflow, Navigation } from 'swiper/modules';
+import { motion } from 'framer-motion';
+import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { workData } from '../assets/assets';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
 
-export default function PortfolioSlider() {
+export default function Work() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const handleSlideChange = (swiper) => {
-    setActiveIndex(swiper.realIndex);
-  };
-
-  const totalSlides = workData.length;
-
-  const calculateOpacity = (index) => {
-  // Only the active (centered) slide gets full opacity (1)
-  // All others get low opacity (0.3)
-  return index === activeIndex ? 1 : 1;
-};
-
   return (
-    <div id="work" className="w-full text-black bg-gradient-to-tr from-blue-50 via-purple-50 to-pink-50 px-[12%] py-10 scroll-mt-20 relative">
-      <h4 className="text-center mb-2 text-lg font-Ovo">My Portfolio</h4>
-      <h2 className="text-center text-5xl font-Ovo">My Recent Work</h2>
-      <p className="max-w-4xl mx-auto text-center font-Ovo mt-5 mb-12">
-        Welcome to my portfolio! Here, you can explore some of the projects I have worked on...
-      </p>
+    <section id="work" className="w-full scroll-mt-24 relative">
+      <div className="flex flex-col gap-4 mb-12">
+        <span className="font-mono text-secondary">04. // PORTFOLIO</span>
+        <h2 className="text-3xl md:text-5xl font-bold text-foreground">Recent Builds</h2>
+      </div>
 
-      <div className="relative">
+      <motion.div 
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        className="relative w-full"
+      >
         <Swiper
           effect={'coverflow'}
           grabCursor={true}
           centeredSlides={true}
           loop={true}
-          slidesPerView={'auto'}
+          slidesPerView={1}
+          breakpoints={{
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 }
+          }}
           coverflowEffect={{
             rotate: 0,
             stretch: 0,
@@ -45,48 +40,47 @@ export default function PortfolioSlider() {
             modifier: 2.5,
             slideShadows: false,
           }}
-          pagination={{ 
-            el: '.portfolio-pagination', 
-            clickable: true 
-          }}
           navigation={{
-            nextEl: '.portfolio-button-next',
-            prevEl: '.portfolio-button-prev',
+            nextEl: '.work-next',
+            prevEl: '.work-prev',
           }}
-          modules={[EffectCoverflow, Pagination, Navigation]}
-          className="portfolio-swiper"
-          onSlideChange={handleSlideChange}
+          modules={[EffectCoverflow, Navigation]}
+          className="w-full pb-16"
+          onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         >
           {workData.map((project, index) => (
-            <SwiperSlide key={index} className="max-w-sm" style={{ opacity: calculateOpacity(index) }}>
-                <div className="aspect-square bg-no-repeat bg-cover bg-amber-50 border-1 gap-30 border-gray-500 bg-center rounded-xl relative group cursor-pointer overflow-hidden shadow-lg"
-                style={{ backgroundImage: `url(${typeof project.bgImage === 'string' ? project.bgImage : project.bgImage.src})` }}>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div className="bg-white/90 backdrop-blur-sm w-10/12 rounded-lg absolute bottom-5 left-1/2 -translate-x-1/2 py-3 px-4 flex items-center justify-between duration-500 group-hover:bottom-7">
-                  <div className="overflow-hidden">
-                    <h2 className="font-semibold text-lg truncate">{project.title}</h2>
-                    <p className="text-sm text-gray-700 truncate">{project.description}</p>
-                  </div>
-                  <div className="border rounded-full border-black w-9 aspect-square flex items-center justify-center shadow-[2px_2px_0_#000]">
-                    <img src={assets.send_icon} alt="View" className="w-5" />
-                  </div>
+            <SwiperSlide key={index} className="max-w-[320px] sm:max-w-[400px]">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-card border border-border group cursor-pointer">
+                <img 
+                  src={typeof project.bgImage === 'string' ? project.bgImage : project.bgImage.src}
+                  alt={project.title}
+                  className="w-full h-full object-cover filter grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-300"></div>
+                
+                <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                  <div className="font-mono text-xs text-primary mb-2">{'<Project>'}</div>
+                  <h3 className="text-xl font-bold text-foreground mb-1">{project.title}</h3>
+                  <p className="text-sm text-muted-foreground line-clamp-2">{project.description}</p>
+                </div>
+
+                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-foreground hover:text-primary hover:border-primary">
+                  <ExternalLink size={18} />
                 </div>
               </div>
             </SwiperSlide>
           ))}
         </Swiper>
 
-        {/* Centered Navigation Controls */}
-        <div className="flex justify-center items-center gap-6 mt-8  absolute left-1/2 transform -translate-x-1/2 z-10 ">
-          <div className="portfolio-button-prev cursor-pointer bg-white/80 rounded-full p-2 shadow-lg hover:bg-white transition-colors">
-            <FaArrowLeft className="text-black text-xl" />
-          </div>
-          <div className="portfolio-pagination flex gap-2"></div>
-          <div className="portfolio-button-next cursor-pointer bg-white/80 rounded-full p-2 shadow-lg hover:bg-white transition-colors">
-            <FaArrowRight className="text-black text-xl" />
-          </div>
+        <div className="flex justify-center gap-4 mt-8 relative z-10">
+          <button className="work-prev w-12 h-12 rounded-full border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary hover:bg-muted transition-all cursor-pointer">
+            <ChevronLeft size={24} />
+          </button>
+          <button className="work-next w-12 h-12 rounded-full border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary hover:bg-muted transition-all cursor-pointer">
+            <ChevronRight size={24} />
+          </button>
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </section>
   );
 }
