@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { certifi } from '../assets/assets';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Eye } from 'lucide-react';
+import RevealText from './RevealText';
 import {
   SiJavascript, SiReact, SiAngular, SiExpress, SiMysql
 } from 'react-icons/si';
@@ -14,10 +15,6 @@ const sectionLabelVariants = {
   visible: { opacity: 1, clipPath: "inset(0 0 0 0)", transition: { duration: 0.8, ease: "easeOut" } }
 };
 
-const sectionHeadingVariants = {
-  hidden: { y: "100%" },
-  visible: { y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } }
-};
 
 // Tech-specific icon + color per certificate title
 const certMeta = {
@@ -94,7 +91,8 @@ const categoryDefinitions = [
   },
 ];
 
-function TiltCard({ title }) {
+function TiltCard({ cert, onPreview }) {
+  const { title, path } = cert;
   const meta = certMeta[title] || { Icon: null, color: '#888', bg: 'bg-border/20' };
   const { Icon, color, bg } = meta;
 
@@ -109,7 +107,12 @@ function TiltCard({ title }) {
     y.set(e.clientY - rect.top - rect.height / 2);
   };
 
-  const handleMouseLeave = () => { x.set(0); y.set(0); };
+  const handleMouseEnter = () => onPreview(cert);
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+    onPreview(null);
+  };
 
   return (
     <motion.div
@@ -118,15 +121,20 @@ function TiltCard({ title }) {
         visible: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 130, damping: 15 } }
       }}
       onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
-      className="group flex flex-col items-center text-center p-5 rounded-xl bg-card border border-border hover:border-border/60 transition-colors relative overflow-hidden"
+      className="group flex flex-col items-center text-center p-5 rounded-xl glass glass-hover relative overflow-hidden cursor-default"
     >
       {/* subtle glow on hover */}
       <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl pointer-events-none"
         style={{ background: `radial-gradient(ellipse at center, ${color}18 0%, transparent 70%)` }}
       />
+
+      <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-muted-foreground">
+        <Eye size={13} />
+      </div>
 
       <div
         className={`w-11 h-11 rounded-full ${bg} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}
@@ -142,34 +150,32 @@ function TiltCard({ title }) {
 
 const Certificates = () => {
   const [openCategory, setOpenCategory] = useState('javascript');
+  const [previewCert, setPreviewCert] = useState(null);
 
-  // Resolve cert objects from the certifi array by title
+  // Resolve full cert objects (title + file path) from the certifi array
   const groups = categoryDefinitions.map(def => ({
     ...def,
-    resolvedCerts: def.certs.filter(title =>
-      certifi.some(c => c.title === title)
-    ),
+    resolvedCerts: def.certs
+      .map(title => certifi.find(c => c.title === title))
+      .filter(Boolean),
   })).filter(g => g.resolvedCerts.length > 0);
 
   const toggle = (id) => setOpenCategory(prev => prev === id ? null : id);
 
   return (
     <section id="certificate" className="w-full scroll-mt-24">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-80px" }}
-        className="flex flex-col gap-4 mb-12"
-      >
-        <motion.span variants={sectionLabelVariants} className="font-mono text-secondary inline-block">
-          05. // CREDENTIALS
+      <div className="flex flex-col gap-4 mb-12">
+        <motion.span
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={sectionLabelVariants}
+          className="font-mono text-secondary inline-block"
+        >
+          06. // CREDENTIALS
         </motion.span>
-        <div className="overflow-hidden pb-2">
-          <motion.h2 variants={sectionHeadingVariants} className="text-3xl md:text-5xl font-bold text-foreground">
-            Certifications
-          </motion.h2>
-        </div>
-      </motion.div>
+        <RevealText as="h2" text="Certifications" className="text-3xl md:text-5xl font-bold text-foreground" />
+      </div>
 
       <div className="w-full max-w-4xl mx-auto space-y-3">
         {groups.map((group, i) => {
@@ -186,10 +192,10 @@ const Certificates = () => {
             >
               <button
                 onClick={() => toggle(group.id)}
-                className={`w-full flex items-center justify-between p-4 bg-card border transition-all duration-200 ${
+                className={`w-full flex items-center justify-between p-4 bg-card/40 backdrop-blur-xl border transition-all duration-200 ${
                   isOpen
-                    ? `border-border border-l-2 ${group.borderColor}`
-                    : `border-border hover:border-l-2 hover:${group.borderColor}`
+                    ? `border-white/10 border-l-2 ${group.borderColor}`
+                    : `border-white/10 hover:border-l-2 hover:${group.borderColor}`
                 }`}
               >
                 <div className="flex items-center gap-3 font-mono min-w-0">
@@ -220,7 +226,7 @@ const Certificates = () => {
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 120, damping: 22 }}
-                    className="overflow-hidden bg-card/30 border-x border-b border-border"
+                    className="overflow-hidden bg-card/20 backdrop-blur-xl border-x border-b border-white/10"
                   >
                     <motion.div
                       variants={{
@@ -232,8 +238,8 @@ const Certificates = () => {
                       exit="hidden"
                       className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 p-6"
                     >
-                      {group.resolvedCerts.map((title) => (
-                        <TiltCard key={title} title={title} />
+                      {group.resolvedCerts.map((cert) => (
+                        <TiltCard key={cert.title} cert={cert} onPreview={setPreviewCert} />
                       ))}
                     </motion.div>
                   </motion.div>
@@ -243,6 +249,40 @@ const Certificates = () => {
           );
         })}
       </div>
+
+      {/* Hover preview panel — shows the actual certificate file, no click required */}
+      <AnimatePresence>
+        {previewCert && (
+          <motion.div
+            key={previewCert.title}
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 260, damping: 24 }}
+            className="hidden lg:flex fixed bottom-6 right-6 z-40 flex-col w-80 h-[26rem] rounded-2xl glass shadow-2xl shadow-primary/20 overflow-hidden pointer-events-none"
+          >
+            <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-white/5 flex-shrink-0">
+              <Eye size={13} className="text-muted-foreground flex-shrink-0" />
+              <span className="font-mono text-xs text-muted-foreground truncate">~/certs/{previewCert.title}</span>
+            </div>
+            <div className="flex-1 bg-background/60">
+              {previewCert.path.toLowerCase().endsWith('.pdf') ? (
+                <iframe
+                  src={`${previewCert.path}#toolbar=0&navpanes=0&scrollbar=0`}
+                  title={previewCert.title}
+                  className="w-full h-full"
+                />
+              ) : (
+                <img
+                  src={previewCert.path}
+                  alt={previewCert.title}
+                  className="w-full h-full object-contain"
+                />
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

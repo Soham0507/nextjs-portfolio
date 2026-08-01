@@ -1,15 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { infoList, toolsData } from '../assets/assets';
+import RevealText from './RevealText';
 
 const sectionLabelVariants = {
   hidden: { opacity: 0, clipPath: "inset(0 100% 0 0)" },
   visible: { opacity: 1, clipPath: "inset(0 0 0 0)", transition: { duration: 0.8, ease: "easeOut" } }
-};
-
-const sectionHeadingVariants = {
-  hidden: { y: "100%" },
-  visible: { y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } }
 };
 
 const containerVariants = {
@@ -30,19 +26,18 @@ const toolVariants = {
 const About = () => {
   return (
     <section id="about" className="w-full scroll-mt-24">
-      <motion.div 
-        initial="hidden" 
-        whileInView="visible" 
-        viewport={{ once: true, margin: "-80px" }}
-        className="flex flex-col gap-4 mb-12"
-      >
-        <motion.span variants={sectionLabelVariants} className="font-mono text-secondary inline-block">01. // ABOUT_ME</motion.span>
-        <div className="overflow-hidden pb-2">
-          <motion.h2 variants={sectionHeadingVariants} className="text-3xl md:text-5xl font-bold text-foreground">
-            System Overview
-          </motion.h2>
-        </div>
-      </motion.div>
+      <div className="flex flex-col gap-4 mb-12">
+        <motion.span
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={sectionLabelVariants}
+          className="font-mono text-secondary inline-block"
+        >
+          01. // ABOUT_ME
+        </motion.span>
+        <RevealText as="h2" text="System Overview" className="text-3xl md:text-5xl font-bold text-foreground" />
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         
@@ -68,7 +63,7 @@ const About = () => {
             </motion.h4>
             <motion.div variants={containerVariants} className="flex flex-wrap gap-4">
               {toolsData.map((tool, index) => (
-                <motion.div variants={toolVariants} key={index} className="w-12 h-12 rounded-lg bg-card border border-border flex items-center justify-center hover:border-primary/50 hover:bg-muted transition-colors group cursor-pointer">
+                <motion.div variants={toolVariants} key={index} className="w-12 h-12 rounded-lg glass glass-hover flex items-center justify-center group cursor-pointer">
                   <img src={tool} alt="tool" className="w-6 h-6 group-hover:scale-110 transition-transform filter brightness-0 invert opacity-70 group-hover:opacity-100" />
                 </motion.div>
               ))}
@@ -84,8 +79,8 @@ const About = () => {
           className="grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
           {infoList.map(({ icon, title, description }, index) => (
-            <motion.div variants={infoCardVariants} key={index} className="p-6 rounded-xl bg-card border border-border hover:border-primary/30 transition-colors group flex flex-col gap-4">
-              <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center border border-border group-hover:border-primary/50 transition-colors">
+            <motion.div variants={infoCardVariants} key={index} className="p-6 rounded-xl glass glass-hover group flex flex-col gap-4">
+              <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center border border-primary/20 group-hover:border-primary/50 transition-colors">
                 <img src={icon} alt={title} className="w-5 h-5 filter brightness-0 invert opacity-70 group-hover:opacity-100" />
               </div>
               <div>

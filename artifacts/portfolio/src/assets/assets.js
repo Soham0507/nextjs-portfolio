@@ -39,13 +39,11 @@ import colab from './colab.png';
 import pbi_1 from './pbi-1.jpg';
 import pbi_2 from './pbi-2.jpg';
 import diy from './diy.jpg';
-import deep from './deep.jpg';
 import insta from './insta.jpg';
 import llm from './llm.jpg';
 import vs from './vs.jpg';
 import gai from './gai.jpg';
 import iot from './iot.jpg';
-import ml from './ml.png';
 import radar from './radar.jpg';
 import sw from './sw.jpg';
 import ml2 from './ml2.jpg';
@@ -55,13 +53,11 @@ export const assets = {
     pbi_1,
     pbi_2,
     diy,
-    deep,
     insta,
     llm,
     vs,
     gai,
     iot,
-    ml,
     radar,
     sw,
     ml2,
@@ -142,17 +138,7 @@ export const workData = [
         bgImage: ml2,
     },
 
-    { title: 'Machine Learning',
-        description: 'Human Disease Prediction Model',
-        bgImage: ml,
-    },
-
-    { title: 'Deep Learning', 
-        description: 'Human Disease Prediction Model',
-        bgImage: deep,
-    },
-
-    { title: 'LLM', 
+    { title: 'ML / Deep Learning / LLM',
         description: 'Human Disease Prediction Model',
         bgImage: llm,
     },

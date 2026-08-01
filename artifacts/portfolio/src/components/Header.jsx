@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { assets } from '../assets/assets';
 import { Download, ChevronRight, Code2 } from 'lucide-react';
+import Magnetic from './Magnetic';
 
 const Header = () => {
   const [text, setText] = useState('');
@@ -17,6 +18,8 @@ const Header = () => {
 
   const { scrollY } = useScroll();
   const parallaxY = useTransform(scrollY, [0, 800], [0, 150]);
+  const heroOpacity = useTransform(scrollY, [0, 500], [1, 0]);
+  const heroScale = useTransform(scrollY, [0, 500], [1, 0.94]);
 
   useEffect(() => {
     const handleTyping = () => {
@@ -63,8 +66,12 @@ const Header = () => {
   };
 
   return (
-    <section id="top" className="w-full min-h-[80vh] flex flex-col lg:flex-row items-center justify-between gap-12 pt-20">
-      
+    <motion.section
+      id="top"
+      style={{ opacity: heroOpacity, scale: heroScale }}
+      className="w-full min-h-[80vh] flex flex-col lg:flex-row items-center justify-between gap-12 pt-20"
+    >
+
       {/* Content */}
       <motion.div 
         variants={containerVariants}
@@ -112,14 +119,14 @@ const Header = () => {
           variants={itemVariants}
           className="flex flex-wrap gap-4 pt-4"
         >
-          <a href="#contact" className="group flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-md font-medium transition-all">
+          <Magnetic as="a" href="#contact" className="group flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-3 rounded-md font-medium transition-all">
             Initialize Contact
             <ChevronRight size={18} className="transition-transform group-hover:translate-x-1" />
-          </a>
-          <a href="/soham-satej-mhatre-resume.pdf" download className="group flex items-center gap-2 bg-card hover:bg-muted border border-border px-6 py-3 rounded-md font-medium transition-all text-foreground">
+          </Magnetic>
+          <Magnetic as="a" href="/soham-satej-mhatre-resume.pdf" download className="group flex items-center gap-2 glass glass-hover px-6 py-3 rounded-md font-medium transition-all text-foreground">
             <Download size={18} />
             fetch(Resume)
-          </a>
+          </Magnetic>
         </motion.div>
       </motion.div>
 
@@ -131,7 +138,7 @@ const Header = () => {
         style={{ y: parallaxY }}
         className="w-full max-w-md lg:w-1/2 relative"
       >
-        <div className="aspect-square rounded-2xl bg-card border border-border p-4 relative overflow-hidden group shadow-2xl shadow-primary/10">
+        <div className="aspect-square rounded-2xl glass p-4 relative overflow-hidden group shadow-2xl shadow-primary/20">
           {/* Terminal header */}
           <div className="flex items-center gap-2 mb-4 border-b border-border/50 pb-4">
             <div className="w-3 h-3 rounded-full bg-destructive/80"></div>
@@ -154,7 +161,7 @@ const Header = () => {
         <div className="absolute -z-10 bottom-0 left-1/4 w-48 h-48 bg-secondary/20 rounded-full blur-[60px]"></div>
       </motion.div>
 
-    </section>
+    </motion.section>
   );
 };
 

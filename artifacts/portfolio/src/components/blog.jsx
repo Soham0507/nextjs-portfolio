@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpen } from 'lucide-react';
+import RevealText from './RevealText';
 
 const blogPosts = [
   {
@@ -34,11 +35,6 @@ const sectionLabelVariants = {
   visible: { opacity: 1, clipPath: "inset(0 0 0 0)", transition: { duration: 0.8, ease: "easeOut" } }
 };
 
-const sectionHeadingVariants = {
-  hidden: { y: "100%" },
-  visible: { y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } }
-};
-
 const containerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } }
@@ -52,20 +48,21 @@ const cardVariants = {
 const Blog = () => {
   return (
     <section id="blog" className="w-full scroll-mt-24">
-      <motion.div 
-        initial="hidden" 
-        whileInView="visible" 
-        viewport={{ once: true, margin: "-80px" }}
-        className="flex flex-col gap-4 mb-12"
-      >
-        <motion.span variants={sectionLabelVariants} className="font-mono text-secondary inline-block">06. // WRITINGS</motion.span>
-        <div className="overflow-hidden pb-2">
-          <motion.h2 variants={sectionHeadingVariants} className="text-3xl md:text-5xl font-bold text-foreground flex items-center gap-4">
-            Tech Insights
-            <BookOpen className="text-primary hidden md:block" size={36} />
-          </motion.h2>
+      <div className="flex flex-col gap-4 mb-12">
+        <motion.span
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={sectionLabelVariants}
+          className="font-mono text-secondary inline-block"
+        >
+          07. // WRITINGS
+        </motion.span>
+        <div className="flex items-center gap-4">
+          <RevealText as="h2" text="Tech Insights" className="text-3xl md:text-5xl font-bold text-foreground" />
+          <BookOpen className="text-primary hidden md:block" size={36} />
         </div>
-      </motion.div>
+      </div>
 
       <motion.div 
         variants={containerVariants}
@@ -81,9 +78,9 @@ const Blog = () => {
             rel="noopener noreferrer"
             variants={cardVariants}
             key={index}
-            className="group flex flex-col bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/50 transition-colors"
+            className="group flex flex-col glass glass-hover rounded-2xl overflow-hidden"
           >
-            <div className="h-48 overflow-hidden relative border-b border-border">
+            <div className="h-48 overflow-hidden relative border-b border-white/10">
               <div className="absolute inset-0 bg-background/20 group-hover:bg-transparent transition-colors z-10 pointer-events-none"></div>
               <motion.img 
                 initial={{ scale: 0.95 }}

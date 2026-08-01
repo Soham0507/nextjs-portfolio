@@ -2,15 +2,12 @@ import React from 'react';
 import { useForm, ValidationError } from '@formspree/react';
 import { motion } from 'framer-motion';
 import { Terminal, Send, Mail, Phone, MapPin } from 'lucide-react';
+import RevealText from './RevealText';
+import Magnetic from './Magnetic';
 
 const sectionLabelVariants = {
   hidden: { opacity: 0, clipPath: "inset(0 100% 0 0)" },
   visible: { opacity: 1, clipPath: "inset(0 0 0 0)", transition: { duration: 0.8, ease: "easeOut" } }
-};
-
-const sectionHeadingVariants = {
-  hidden: { y: "100%" },
-  visible: { y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } }
 };
 
 const formContainerVariants = {
@@ -28,19 +25,18 @@ const Contact = () => {
 
   return (
     <section id="contact" className="w-full scroll-mt-24">
-      <motion.div 
-        initial="hidden" 
-        whileInView="visible" 
-        viewport={{ once: true, margin: "-80px" }}
-        className="flex flex-col gap-4 mb-12"
-      >
-        <motion.span variants={sectionLabelVariants} className="font-mono text-secondary inline-block">07. // CONNECTION</motion.span>
-        <div className="overflow-hidden pb-2">
-          <motion.h2 variants={sectionHeadingVariants} className="text-3xl md:text-5xl font-bold text-foreground">
-            Ping Me
-          </motion.h2>
-        </div>
-      </motion.div>
+      <div className="flex flex-col gap-4 mb-12">
+        <motion.span
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={sectionLabelVariants}
+          className="font-mono text-secondary inline-block"
+        >
+          08. // CONNECTION
+        </motion.span>
+        <RevealText as="h2" text="Ping Me" className="text-3xl md:text-5xl font-bold text-foreground" />
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
         {/* Contact Info */}
@@ -57,27 +53,27 @@ const Contact = () => {
           </p>
 
           <div className="space-y-6 font-mono">
-            <div className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border group hover:border-primary/50 transition-colors">
+            <div className="flex items-center gap-4 p-4 rounded-xl glass glass-hover group">
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <Mail size={24} />
               </div>
               <div>
                 <div className="text-xs text-muted-foreground mb-1">EMAIL</div>
-                <div className="text-sm text-foreground">sohammhatre0507@gmail.com</div>
+                <div className="text-sm text-foreground">soham@gmail.com</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border group hover:border-primary/50 transition-colors">
+            <div className="flex items-center gap-4 p-4 rounded-xl glass glass-hover group">
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <Phone size={24} />
               </div>
               <div>
                 <div className="text-xs text-muted-foreground mb-1">PHONE</div>
-                <div className="text-sm text-foreground">+91 8180022147</div>
+                <div className="text-sm text-foreground">+91 9999999999</div>
               </div>
             </div>
 
-            <div className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border group hover:border-primary/50 transition-colors">
+            <div className="flex items-center gap-4 p-4 rounded-xl glass glass-hover group">
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
                 <MapPin size={24} />
               </div>
@@ -97,9 +93,9 @@ const Contact = () => {
           transition={{ type: "spring", stiffness: 90, damping: 20 }}
           className="lg:col-span-3"
         >
-          <div className="rounded-xl overflow-hidden bg-card border border-border shadow-2xl">
+          <div className="rounded-xl overflow-hidden glass shadow-2xl shadow-primary/10">
             {/* Terminal Header */}
-            <div className="bg-muted px-4 py-3 flex items-center gap-2 border-b border-border">
+            <div className="bg-white/5 px-4 py-3 flex items-center gap-2 border-b border-white/10">
               <div className="w-3 h-3 rounded-full bg-destructive/80"></div>
               <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
               <div className="w-3 h-3 rounded-full bg-secondary/80"></div>
@@ -141,7 +137,7 @@ const Contact = () => {
                       id="name"
                       name="name"
                       required
-                      className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-muted-foreground/50"
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-muted-foreground/50"
                       placeholder="John Doe"
                     />
                   </motion.div>
@@ -155,7 +151,7 @@ const Contact = () => {
                       id="email"
                       name="email"
                       required
-                      className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-muted-foreground/50"
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all placeholder:text-muted-foreground/50"
                       placeholder="john@example.com"
                     />
                     <ValidationError prefix="Email" field="email" errors={state.errors} className="text-destructive text-xs mt-1" />
@@ -170,7 +166,7 @@ const Contact = () => {
                       name="message"
                       rows="5"
                       required
-                      className="w-full bg-background border border-border rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none placeholder:text-muted-foreground/50"
+                      className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all resize-none placeholder:text-muted-foreground/50"
                       placeholder="Hello World..."
                     ></textarea>
                     <ValidationError prefix="Message" field="message" errors={state.errors} className="text-destructive text-xs mt-1" />
@@ -180,10 +176,15 @@ const Contact = () => {
                     variants={formInputVariants}
                     type="submit"
                     disabled={state.submitting}
-                    className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground py-3 px-6 rounded-lg font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-4"
+                    className="w-full mt-4 disabled:cursor-not-allowed"
                   >
-                    <Send size={18} />
-                    {state.submitting ? 'Transmitting...' : 'Send Payload'}
+                    <Magnetic
+                      as="span"
+                      className={`w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground py-3 px-6 rounded-lg font-bold transition-colors ${state.submitting ? 'opacity-50' : ''}`}
+                    >
+                      <Send size={18} />
+                      {state.submitting ? 'Transmitting...' : 'Send Payload'}
+                    </Magnetic>
                   </motion.button>
                 </motion.form>
               )}

@@ -2,15 +2,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { assets, serviceData } from '../assets/assets';
 import { ArrowRight } from 'lucide-react';
+import RevealText from './RevealText';
 
 const sectionLabelVariants = {
   hidden: { opacity: 0, clipPath: "inset(0 100% 0 0)" },
   visible: { opacity: 1, clipPath: "inset(0 0 0 0)", transition: { duration: 0.8, ease: "easeOut" } }
-};
-
-const sectionHeadingVariants = {
-  hidden: { y: "100%" },
-  visible: { y: 0, transition: { type: "spring", stiffness: 100, damping: 20 } }
 };
 
 const containerVariants = {
@@ -35,19 +31,18 @@ const cardVariants = {
 const Services = () => {
   return (
     <section id="services" className="w-full scroll-mt-24">
-      <motion.div 
-        initial="hidden" 
-        whileInView="visible" 
-        viewport={{ once: true, margin: "-80px" }}
-        className="flex flex-col gap-4 mb-12"
-      >
-        <motion.span variants={sectionLabelVariants} className="font-mono text-secondary inline-block">03. // CORE_COMPETENCIES</motion.span>
-        <div className="overflow-hidden pb-2">
-          <motion.h2 variants={sectionHeadingVariants} className="text-3xl md:text-5xl font-bold text-foreground">
-            Services
-          </motion.h2>
-        </div>
-      </motion.div>
+      <div className="flex flex-col gap-4 mb-12">
+        <motion.span
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={sectionLabelVariants}
+          className="font-mono text-secondary inline-block"
+        >
+          04. // CORE_COMPETENCIES
+        </motion.span>
+        <RevealText as="h2" text="Services" className="text-3xl md:text-5xl font-bold text-foreground" />
+      </div>
 
       <motion.div 
         variants={containerVariants}
@@ -61,7 +56,7 @@ const Services = () => {
             variants={cardVariants}
             custom={index}
             key={index} 
-            className="group p-8 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-300 relative overflow-hidden flex flex-col h-full cursor-pointer hover:-translate-y-1"
+            className="group p-8 rounded-2xl glass glass-hover relative overflow-hidden flex flex-col h-full cursor-pointer hover:-translate-y-1"
           >
             {/* Glow effect on hover */}
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
